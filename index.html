@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXON - Power. Speed. Delivery.</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --axon-bg: #0a0c10;
+  --axon-surface: #0f1319;
+  --axon-card: #141920;
+  --axon-border: #1e2836;
+  --axon-blue: #00a8ff;
+  --axon-blue-dark: #0077cc;
+  --axon-blue-glow: rgba(0,168,255,0.15);
+  --axon-text: #e8edf5;
+  --axon-muted: #6b7a90;
+  --axon-accent: #00d4ff;
+  --font-en: 'Orbitron', monospace;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-ar: 'Cairo', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--axon-bg);color:var(--axon-text);font-family:var(--font-ar);overflow-x:hidden}
+.en{font-family:var(--font-en)}
+.ui{font-family:var(--font-ui)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--axon-bg)}
+::-webkit-scrollbar-thumb{background:var(--axon-blue);border-radius:2px}
+
+/* =================== NAVBAR =================== */
+#navbar{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,12,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--axon-border);transition:all 0.3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-icon{width:36px;height:36px;background:var(--axon-blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:22px;height:22px;fill:white}
+.logo-text{font-family:var(--font-en);font-size:22px;font-weight:900;color:var(--axon-text);letter-spacing:3px}
+.logo-text span{color:var(--axon-blue)}
+.nav-links{display:flex;gap:0.5rem;list-style:none}
+.nav-links a{padding:0.5rem 1rem;color:var(--axon-muted);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:1px;border-radius:4px;transition:all 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--axon-blue);background:var(--axon-blue-glow)}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+.search-bar{display:flex;align-items:center;background:var(--axon-surface);border:1px solid var(--axon-border);border-radius:6px;padding:6px 12px;gap:8px}
+.search-bar input{background:none;border:none;outline:none;color:var(--axon-text);font-size:13px;width:160px;font-family:var(--font-ar)}
+.search-bar svg{width:16px;height:16px;fill:var(--axon-muted)}
+.nav-icon-btn{background:none;border:1px solid var(--axon-border);color:var(--axon-muted);width:38px;height:38px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;position:relative}
+.nav-icon-btn:hover{border-color:var(--axon-blue);color:var(--axon-blue);background:var(--axon-blue-glow)}
+.cart-badge{position:absolute;top:-6px;right:-6px;background:var(--axon-blue);color:white;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;background:none;border:none;color:var(--axon-text);cursor:pointer;padding:4px}
+
+/* =================== HERO =================== */
+#hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0c10 0%,#0d1520 50%,#071020 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,168,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,168,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-lines{position:absolute;inset:0;overflow:hidden}
+.h-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--axon-blue),transparent);opacity:0.3;animation:scanLine 4s linear infinite}
+.h-line:nth-child(1){top:25%;animation-delay:0s;width:60%}
+.h-line:nth-child(2){top:55%;animation-delay:1.5s;width:40%;right:0}
+.h-line:nth-child(3){top:75%;animation-delay:3s;width:50%}
+@keyframes scanLine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:0 2rem;width:100%;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.hero-text{max-width:540px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--axon-blue-glow);border:1px solid rgba(0,168,255,0.3);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--axon-blue);font-weight:600;letter-spacing:2px;margin-bottom:1.5rem}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--axon-blue);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-title{font-family:var(--font-en);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:1.5rem}
+.hero-title .line1{display:block;color:var(--axon-text)}
+.hero-title .line2{display:block;color:var(--axon-blue);text-shadow:0 0 40px rgba(0,168,255,0.4)}
+.hero-title .line3{display:block;color:var(--axon-text)}
+.hero-subtitle{font-size:16px;color:var(--axon-muted);line-height:1.8;margin-bottom:2rem;max-width:400px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--axon-blue);color:white;padding:14px 28px;border-radius:6px;font-weight:700;font-size:14px;letter-spacing:1px;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;font-family:var(--font-ar)}
+.btn-primary:hover{background:var(--axon-accent);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,168,255,0.3)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--axon-blue);padding:14px 28px;border-radius:6px;font-weight:700;font-size:14px;letter-spacing:1px;text-decoration:none;border:1px solid rgba(0,168,255,0.4);cursor:pointer;transition:all 0.3s;font-family:var(--font-ar)}
+.btn-outline:hover{background:var(--axon-blue-glow);border-color:var(--axon-blue)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem}
+.stat{text-align:center}
+.stat-num{font-family:var(--font-en);font-size:24px;font-weight:900;color:var(--axon-blue)}
+.stat-label{font-size:12px;color:var(--axon-muted);margin-top:2px}
+.hero-visual{position:relative;flex:1;max-width:500px;display:flex;align-items:center;justify-content:center}
+.pc-mockup{position:relative;width:420px;height:340px}
+.pc-glow{position:absolute;inset:-30px;background:radial-gradient(ellipse,rgba(0,168,255,0.2) 0%,transparent 70%);animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:0.6}50%{opacity:1}}
+.pc-box{position:absolute;inset:0;background:var(--axon-card);border:1px solid rgba(0,168,255,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:18px;color:var(--axon-blue);letter-spacing:3px;font-weight:700;overflow:hidden}
+.pc-scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--axon-blue),transparent);animation:pcScan 2s linear infinite}
+@keyframes pcScan{0%{top:0}100%{top:100%}}
+.float-tag{position:absolute;background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.3);border-radius:6px;padding:8px 12px;font-size:11px;font-family:var(--font-en);font-weight:700;color:var(--axon-blue);letter-spacing:1px;animation:float 3s ease-in-out infinite}
+.float-tag:nth-child(2){top:-10px;right:-20px;animation-delay:0s}
+.float-tag:nth-child(3){bottom:20px;left:-30px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--axon-muted);font-size:11px;letter-spacing:2px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid var(--axon-muted);border-bottom:2px solid var(--axon-muted);transform:rotate(45deg)}
+
+/* =================== SECTIONS =================== */
+.section{padding:5rem 0}
+.container{max-width:1400px;margin:0 auto;padding:0 2rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.section-title{font-size:1.6rem;font-weight:700;letter-spacing:1px;position:relative;padding-right:16px}
+.section-title::before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:4px;height:24px;background:var(--axon-blue);border-radius:2px}
+.section-link{color:var(--axon-blue);font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
+.section-link:hover{color:var(--axon-accent)}
+
+/* =================== CATEGORIES =================== */
+#categories{background:var(--axon-surface)}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.cat-card{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,var(--axon-blue-glow),transparent 70%);opacity:0;transition:opacity 0.3s}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover{border-color:rgba(0,168,255,0.4);transform:translateY(-4px)}
+.cat-icon{width:64px;height:64px;margin:0 auto 1rem;background:var(--axon-blue-glow);border:1px solid rgba(0,168,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cat-icon svg{width:32px;height:32px;fill:none;stroke:var(--axon-blue);stroke-width:1.5}
+.cat-name{font-size:15px;font-weight:700;color:var(--axon-text);letter-spacing:1px}
+.cat-count{font-size:12px;color:var(--axon-muted);margin-top:4px}
+
+/* =================== PRODUCTS GRID =================== */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+.product-card{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative}
+.product-card:hover{border-color:rgba(0,168,255,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.product-img{height:180px;background:var(--axon-surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img svg{width:80px;height:80px;fill:none;stroke:var(--axon-muted);stroke-width:1}
+.product-badge{position:absolute;top:10px;right:10px;background:var(--axon-blue);color:white;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.product-badge.sale{background:#e53935}
+.product-badge.new{background:#00c853}
+.wishlist-btn{position:absolute;top:10px;left:10px;background:rgba(10,12,16,0.7);border:1px solid var(--axon-border);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s}
+.wishlist-btn:hover{border-color:var(--axon-blue);background:var(--axon-blue-glow)}
+.wishlist-btn svg{width:16px;height:16px;fill:none;stroke:var(--axon-muted);stroke-width:2}
+.wishlist-btn.active svg{stroke:var(--axon-blue);fill:var(--axon-blue)}
+.product-info{padding:1rem}
+.product-name{font-size:15px;font-weight:700;color:var(--axon-text);margin-bottom:4px;line-height:1.4}
+.product-desc{font-size:12px;color:var(--axon-muted);margin-bottom:12px;line-height:1.6}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--axon-blue)}
+.product-price .old{font-size:12px;color:var(--axon-muted);text-decoration:line-through;display:block;font-weight:400;margin-bottom:1px}
+.add-to-cart{background:var(--axon-blue);color:white;border:none;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:var(--font-ar)}
+.add-to-cart:hover{background:var(--axon-accent);transform:scale(1.05)}
+.rating{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.stars{color:#f59e0b;font-size:12px;letter-spacing:1px}
+.rating-count{font-size:11px;color:var(--axon-muted)}
+
+/* =================== BANNER =================== */
+.promo-banner{background:linear-gradient(135deg,var(--axon-card),var(--axon-surface));border:1px solid rgba(0,168,255,0.3);border-radius:16px;padding:3rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;position:relative;overflow:hidden;margin:3rem 0}
+.promo-banner::before{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;background:var(--axon-blue-glow);border-radius:50%;filter:blur(60px)}
+.promo-text h2{font-size:1.8rem;font-weight:900;color:var(--axon-text);margin-bottom:8px}
+.promo-text h2 span{color:var(--axon-blue)}
+.promo-text p{color:var(--axon-muted);font-size:15px}
+.promo-timer{display:flex;gap:1rem;text-align:center}
+.timer-unit{background:rgba(0,0,0,0.3);border:1px solid var(--axon-border);border-radius:8px;padding:12px 16px;min-width:60px}
+.timer-num{font-family:var(--font-en);font-size:24px;font-weight:900;color:var(--axon-blue);display:block}
+.timer-label{font-size:11px;color:var(--axon-muted);display:block;margin-top:2px}
+
+/* =================== CART SIDEBAR =================== */
+#cart-sidebar{position:fixed;left:0;top:0;height:100%;width:380px;background:var(--axon-surface);border-right:1px solid var(--axon-border);z-index:2000;transform:translateX(-100%);transition:transform 0.3s ease;display:flex;flex-direction:column}
+#cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:1.5rem;border-bottom:1px solid var(--axon-border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:18px;font-weight:700}
+.cart-close{background:none;border:1px solid var(--axon-border);color:var(--axon-muted);width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.cart-items{flex:1;overflow-y:auto;padding:1rem}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--axon-border)}
+.cart-item-img{width:60px;height:60px;background:var(--axon-card);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-item-img svg{width:32px;height:32px;fill:none;stroke:var(--axon-muted);stroke-width:1.5}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.cart-item-price{font-family:var(--font-en);font-size:14px;color:var(--axon-blue);font-weight:700}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{background:var(--axon-card);border:1px solid var(--axon-border);color:var(--axon-text);width:24px;height:24px;border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qty-num{font-size:14px;font-weight:700;min-width:20px;text-align:center}
+.remove-item{background:none;border:none;color:var(--axon-muted);cursor:pointer;font-size:18px;padding:4px}
+.cart-footer{padding:1.5rem;border-top:1px solid var(--axon-border)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-total span:first-child{font-size:15px;color:var(--axon-muted)}
+.cart-total span:last-child{font-family:var(--font-en);font-size:22px;font-weight:900;color:var(--axon-blue)}
+.checkout-btn{width:100%;background:var(--axon-blue);color:white;border:none;padding:16px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--font-ar);transition:all 0.3s;letter-spacing:1px}
+.checkout-btn:hover{background:var(--axon-accent)}
+
+/* =================== CHECKOUT MODAL =================== */
+#checkout-modal,.modal-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px)}
+#checkout-modal.show,.modal-overlay.show{display:flex}
+.modal-box{background:var(--axon-surface);border:1px solid var(--axon-border);border-radius:16px;width:90%;max-width:700px;max-height:90vh;overflow-y:auto;padding:2rem}
+.modal-box h2{font-size:1.4rem;font-weight:700;margin-bottom:1.5rem;color:var(--axon-blue);letter-spacing:1px}
+.step-indicator{display:flex;gap:0;margin-bottom:2rem}
+.step{flex:1;display:flex;align-items:center}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--axon-card);border:2px solid var(--axon-border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;transition:all 0.3s;font-family:var(--font-en)}
+.step.active .step-num{background:var(--axon-blue);border-color:var(--axon-blue);color:white}
+.step.done .step-num{background:var(--axon-blue-dark);border-color:var(--axon-blue-dark);color:white}
+.step-label{font-size:11px;color:var(--axon-muted);margin-right:8px;white-space:nowrap}
+.step-line{flex:1;height:2px;background:var(--axon-border);margin:0 8px}
+.step.done .step-line{background:var(--axon-blue)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:600;color:var(--axon-muted)}
+.form-group input,.form-group select,.form-group textarea{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--axon-text);font-family:var(--font-ar);outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--axon-blue)}
+.form-group select option{background:var(--axon-card)}
+.form-group textarea{resize:vertical;min-height:80px}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.pay-method{background:var(--axon-card);border:2px solid var(--axon-border);border-radius:10px;padding:1rem;text-align:center;cursor:pointer;transition:all 0.2s}
+.pay-method:hover,.pay-method.active{border-color:var(--axon-blue);background:var(--axon-blue-glow)}
+.pay-method .pay-icon{font-size:28px;margin-bottom:6px}
+.pay-method .pay-name{font-size:13px;font-weight:700}
+.card-fields{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:10px;padding:1.5rem;margin-bottom:1rem}
+.modal-actions{display:flex;justify-content:flex-end;gap:1rem;margin-top:1.5rem}
+.btn-cancel{background:transparent;border:1px solid var(--axon-border);color:var(--axon-muted);padding:12px 24px;border-radius:8px;cursor:pointer;font-family:var(--font-ar);font-size:14px;font-weight:600}
+.btn-cancel:hover{border-color:var(--axon-blue);color:var(--axon-blue)}
+.btn-next{background:var(--axon-blue);color:white;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;font-family:var(--font-ar);font-size:14px;font-weight:700;transition:all 0.3s}
+.btn-next:hover{background:var(--axon-accent)}
+
+/* =================== ORDER SUCCESS =================== */
+#order-success{text-align:center}
+.success-icon{width:80px;height:80px;background:rgba(0,200,83,0.1);border:2px solid #00c853;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:36px}
+.order-details-box{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;text-align:right}
+.order-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--axon-border);font-size:14px}
+.order-row:last-child{border:none;font-weight:700;color:var(--axon-blue)}
+.order-row span:first-child{color:var(--axon-muted)}
+
+/* =================== INVOICE MODAL =================== */
+#invoice-modal .modal-box{max-width:560px}
+.invoice-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--axon-border)}
+.invoice-logo{font-family:var(--font-en);font-size:24px;font-weight:900;color:var(--axon-text)}
+.invoice-logo span{color:var(--axon-blue)}
+.invoice-meta{text-align:left}
+.invoice-meta h3{color:var(--axon-blue);font-size:16px;font-weight:700;margin-bottom:4px}
+.invoice-meta p{font-size:12px;color:var(--axon-muted)}
+.invoice-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13px}
+.invoice-table th{background:var(--axon-card);padding:10px;text-align:right;color:var(--axon-muted);font-weight:600;border-bottom:1px solid var(--axon-border)}
+.invoice-table td{padding:10px;border-bottom:1px solid var(--axon-border)}
+.invoice-totals{text-align:left;margin-top:1rem}
+.invoice-totals p{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--axon-muted)}
+.invoice-totals p.total{font-weight:700;color:var(--axon-blue);font-size:16px}
+.invoice-actions{display:flex;gap:1rem;margin-top:1.5rem}
+.btn-print,.btn-copy{flex:1;padding:12px;border-radius:8px;font-family:var(--font-ar);font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-print{background:var(--axon-blue);color:white;border:none}
+.btn-copy{background:transparent;color:var(--axon-blue);border:1px solid rgba(0,168,255,0.4)}
+
+/* =================== ADMIN PANEL =================== */
+#admin-panel{position:fixed;inset:0;z-index:4000;display:none;background:var(--axon-bg)}
+#admin-panel.show{display:flex}
+.admin-sidebar{width:240px;background:var(--axon-surface);border-left:1px solid var(--axon-border);display:flex;flex-direction:column;flex-shrink:0}
+.admin-logo{padding:1.5rem;border-bottom:1px solid var(--axon-border);display:flex;align-items:center;gap:10px}
+.admin-logo-text{font-family:var(--font-en);font-size:16px;font-weight:900;letter-spacing:2px}
+.admin-logo-text span{color:var(--axon-blue)}
+.admin-logo-sub{font-size:11px;color:var(--axon-muted);display:block;margin-top:2px}
+.admin-nav{flex:1;padding:1rem 0;overflow-y:auto}
+.admin-nav-item{display:flex;align-items:center;gap:12px;padding:12px 1.5rem;color:var(--axon-muted);cursor:pointer;transition:all 0.2s;font-size:14px;font-weight:600;border-right:3px solid transparent}
+.admin-nav-item:hover{color:var(--axon-text);background:rgba(255,255,255,0.03)}
+.admin-nav-item.active{color:var(--axon-blue);background:var(--axon-blue-glow);border-right-color:var(--axon-blue)}
+.admin-nav-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;flex-shrink:0}
+.admin-nav-group{padding:8px 1.5rem 4px;font-size:10px;font-weight:700;color:var(--axon-muted);letter-spacing:2px;margin-top:8px}
+.admin-main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.admin-topbar{padding:0 2rem;height:60px;background:var(--axon-surface);border-bottom:1px solid var(--axon-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.admin-topbar h2{font-size:16px;font-weight:700;color:var(--axon-text)}
+.admin-topbar-actions{display:flex;align-items:center;gap:1rem}
+.notif-btn{position:relative;background:none;border:1px solid var(--axon-border);width:36px;height:36px;border-radius:6px;color:var(--axon-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:#f59e0b;border-radius:50%}
+.admin-user{display:flex;align-items:center;gap:8px;cursor:pointer}
+.admin-avatar{width:32px;height:32px;background:var(--axon-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:var(--font-en)}
+.admin-exit-btn{background:rgba(229,57,53,0.1);border:1px solid rgba(229,57,53,0.3);color:#ef5350;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;font-family:var(--font-ar)}
+.admin-exit-btn:hover{background:rgba(229,57,53,0.2)}
+.admin-content{flex:1;overflow-y:auto;padding:2rem}
+
+/* Admin Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem}
+.stat-card{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;padding:1.5rem;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;opacity:0.1}
+.stat-card.blue::before{background:var(--axon-blue)}
+.stat-card.green::before{background:#00c853}
+.stat-card.amber::before{background:#f59e0b}
+.stat-card.red::before{background:#e53935}
+.stat-card-label{font-size:12px;color:var(--axon-muted);font-weight:600;margin-bottom:8px;letter-spacing:1px}
+.stat-card-value{font-family:var(--font-en);font-size:28px;font-weight:900;margin-bottom:4px}
+.stat-card.blue .stat-card-value{color:var(--axon-blue)}
+.stat-card.green .stat-card-value{color:#00c853}
+.stat-card.amber .stat-card-value{color:#f59e0b}
+.stat-card.red .stat-card-value{color:#e53935}
+.stat-card-change{font-size:12px;color:var(--axon-muted)}
+.stat-card-change.up{color:#00c853}
+.stat-card-change.down{color:#e53935}
+.stat-card-icon{position:absolute;top:1.5rem;left:1.5rem;opacity:0.3}
+.stat-card-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+/* Admin Tables */
+.admin-table-card{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;overflow:hidden;margin-bottom:1.5rem}
+.admin-table-header{padding:1rem 1.5rem;border-bottom:1px solid var(--axon-border);display:flex;align-items:center;justify-content:space-between}
+.admin-table-header h3{font-size:15px;font-weight:700}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{background:rgba(255,255,255,0.02);padding:10px 16px;text-align:right;color:var(--axon-muted);font-weight:600;border-bottom:1px solid var(--axon-border)}
+.admin-table td{padding:12px 16px;border-bottom:1px solid rgba(30,40,54,0.5);vertical-align:middle}
+.admin-table tr:last-child td{border:none}
+.admin-table tr:hover td{background:rgba(255,255,255,0.02)}
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.status-badge.pending{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.2)}
+.status-badge.processing{background:rgba(0,168,255,0.1);color:var(--axon-blue);border:1px solid rgba(0,168,255,0.2)}
+.status-badge.completed{background:rgba(0,200,83,0.1);color:#00c853;border:1px solid rgba(0,200,83,0.2)}
+.status-badge.cancelled{background:rgba(229,57,53,0.1);color:#ef5350;border:1px solid rgba(229,57,53,0.2)}
+.action-btn{background:none;border:1px solid var(--axon-border);color:var(--axon-muted);padding:5px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-family:var(--font-ar);transition:all 0.2s}
+.action-btn:hover{border-color:var(--axon-blue);color:var(--axon-blue)}
+.action-btn.danger:hover{border-color:#e53935;color:#ef5350}
+
+/* Admin Products */
+.products-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.admin-product-card{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:10px;overflow:hidden}
+.admin-product-img{height:120px;background:var(--axon-surface);display:flex;align-items:center;justify-content:center}
+.admin-product-img svg{width:48px;height:48px;fill:none;stroke:var(--axon-muted);stroke-width:1}
+.admin-product-info{padding:10px}
+.admin-product-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.admin-product-price{font-family:var(--font-en);font-size:14px;color:var(--axon-blue);font-weight:700;margin-bottom:8px}
+.admin-product-actions{display:flex;gap:6px}
+
+/* Product Form */
+#product-form-area{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;display:none}
+#product-form-area.show{display:block}
+
+/* Chart bars */
+.chart-bar-wrap{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+.chart-bar-wrap h3{font-size:15px;font-weight:700;margin-bottom:1.5rem}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bar{flex:1;background:var(--axon-blue-glow);border-radius:4px 4px 0 0;position:relative;transition:all 0.5s;cursor:pointer;border:1px solid rgba(0,168,255,0.2)}
+.bar:hover{background:rgba(0,168,255,0.3)}
+.bar-label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--axon-muted);white-space:nowrap;font-family:var(--font-en)}
+.bar-value{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--axon-blue);white-space:nowrap;font-family:var(--font-en)}
+
+/* Activity Log */
+.activity-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(30,40,54,0.5)}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--axon-blue);flex-shrink:0;margin-top:6px}
+.activity-dot.green{background:#00c853}
+.activity-dot.amber{background:#f59e0b}
+.activity-dot.red{background:#e53935}
+.activity-info{flex:1}
+.activity-text{font-size:13px;color:var(--axon-text)}
+.activity-time{font-size:11px;color:var(--axon-muted);margin-top:2px;font-family:var(--font-en)}
+
+/* Notification toast */
+.toast-container{position:fixed;bottom:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--axon-card);border:1px solid var(--axon-border);border-radius:10px;padding:14px 18px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:280px;animation:slideIn 0.3s ease;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+.toast.success{border-right:3px solid #00c853}
+.toast.info{border-right:3px solid var(--axon-blue)}
+.toast.warning{border-right:3px solid #f59e0b}
+@keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-visual{display:none}
+  .hero-content{justify-content:center;text-align:center}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .nav-links{display:none}
+  .hamburger{display:flex;flex-direction:column;gap:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--axon-text)}
+  .search-bar{display:none}
+  .admin-sidebar{width:200px}
+  #cart-sidebar{width:320px}
+  .form-grid{grid-template-columns:1fr}
+  .promo-banner{flex-direction:column;text-align:center}
+  .promo-timer{justify-content:center}
+}
+@media(max-width:600px){
+  .admin-sidebar{position:fixed;right:0;top:0;height:100%;z-index:100;transform:translateX(100%)}
+  .admin-sidebar.open{transform:translateX(0)}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .modal-box{padding:1.5rem}
+  .payment-methods{grid-template-columns:1fr 1fr}
+}
+
+/* Overlay */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1999;display:none}
+#overlay.show{display:block}
+
+/* Footer */
+footer{background:var(--axon-surface);border-top:1px solid var(--axon-border);padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer-col h4{font-size:14px;font-weight:700;color:var(--axon-text);margin-bottom:1rem;letter-spacing:1px}
+.footer-col p,.footer-col a{font-size:13px;color:var(--axon-muted);text-decoration:none;display:block;line-height:2}
+.footer-col a:hover{color:var(--axon-blue)}
+.footer-bottom{border-top:1px solid var(--axon-border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap 1rem}
+.footer-bottom p{font-size:12px;color:var(--axon-muted)}
+
+/* Misc */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--axon-border),transparent);margin:0}
+.text-blue{color:var(--axon-blue)}
+.empty-state{text-align:center;padding:3rem;color:var(--axon-muted)}
+.empty-state svg{width:60px;height:60px;margin:0 auto 1rem;fill:none;stroke:var(--axon-muted);stroke-width:1;display:block}
+</style>
+</head>
+<body>
+
+<!-- ========== OVERLAY ========== -->
+<div id="overlay" onclick="closeOverlays()"></div>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+      </div>
+      <span class="logo-text">AX<span>O</span>N</span>
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a></li>
+      <li><a onclick="showPage('shop')" id="nav-shop">المتجر</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">من نحن</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="ابحث عن منتج..." oninput="handleSearch(this.value)" id="search-input">
+      </div>
+      <button class="nav-icon-btn" onclick="toggleCart()" title="السلة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="openAdmin()" title="لوحة التحكم" style="border-color:rgba(0,168,255,0.3)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--axon-blue)" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== CART SIDEBAR ========== -->
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 سلة التسوق</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>الإجمالي</span>
+      <span id="cart-total-price">0.00 ر.س</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">إتمام الشراء ←</button>
+  </div>
+</div>
+
+<!-- ========== CHECKOUT MODAL ========== -->
+<div id="checkout-modal">
+  <div class="modal-box">
+    <h2 class="en">CHECKOUT</h2>
+    <div class="step-indicator">
+      <div class="step active" id="step-1"><span class="step-num">1</span><span class="step-label">البيانات</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="step-2"><span class="step-num">2</span><span class="step-label">الدفع</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="step-3"><span class="step-num">3</span><span class="step-label">التأكيد</span></div>
+    </div>
+    <!-- Step 1: Customer Info -->
+    <div id="checkout-step-1">
+      <div class="form-grid">
+        <div class="form-group"><label>الاسم الكامل *</label><input id="c-name" placeholder="محمد أحمد"></div>
+        <div class="form-group"><label>رقم الهاتف *</label><input id="c-phone" placeholder="05xxxxxxxx" type="tel"></div>
+        <div class="form-group full"><label>البريد الإلكتروني *</label><input id="c-email" placeholder="example@email.com" type="email"></div>
+        <div class="form-group full"><label>العنوان *</label><input id="c-address" placeholder="المدينة، الحي، الشارع"></div>
+        <div class="form-group"><label>المدينة</label><select id="c-city"><option>مسقط</option><option>صلالة</option><option>صحار</option><option>نزوى</option></select></div>
+        <div class="form-group"><label>ملاحظات (اختياري)</label><input id="c-notes" placeholder="ملاحظات إضافية"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeCheckout()">إلغاء</button>
+        <button class="btn-next" onclick="goStep(2)">التالي: الدفع ←</button>
+      </div>
+    </div>
+    <!-- Step 2: Payment -->
+    <div id="checkout-step-2" style="display:none">
+      <div class="payment-methods">
+        <div class="pay-method active" onclick="selectPayment(this,'card')"><div class="pay-icon">💳</div><div class="pay-name">بطاقة بنكية</div></div>
+        <div class="pay-method" onclick="selectPayment(this,'cash')"><div class="pay-icon">💵</div><div class="pay-name">دفع عند الاستلام</div></div>
+        <div class="pay-method" onclick="selectPayment(this,'transfer')"><div class="pay-icon">🏦</div><div class="pay-name">تحويل بنكي</div></div>
+        <div class="pay-method" onclick="selectPayment(this,'wallet')"><div class="pay-icon">📱</div><div class="pay-name">محفظة إلكترونية</div></div>
+      </div>
+      <div class="card-fields" id="card-fields">
+        <div class="form-grid">
+          <div class="form-group full"><label>رقم البطاقة</label><input id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+          <div class="form-group"><label>تاريخ الانتهاء</label><input id="card-exp" placeholder="MM/YY" maxlength="5"></div>
+          <div class="form-group"><label>CVV</label><input id="card-cvv" placeholder="123" maxlength="3" type="password"></div>
+          <div class="form-group full"><label>اسم حامل البطاقة</label><input id="card-name" placeholder="الاسم كما في البطاقة"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="goStep(1)">← السابق</button>
+        <button class="btn-next" onclick="processPayment()">تأكيد الدفع ✓</button>
+      </div>
+    </div>
+    <!-- Step 3: Confirmation -->
+    <div id="checkout-step-3" style="display:none">
+      <div id="order-success">
+        <div class="success-icon">✓</div>
+        <h3 style="font-size:1.4rem;font-weight:700;color:#00c853;margin-bottom:8px">تم تأكيد طلبك!</h3>
+        <p style="color:var(--axon-muted);margin-bottom:1rem">سيتم إرسال تأكيد للبريد الإلكتروني ورقم الهاتف</p>
+        <div class="order-details-box" id="order-details-content"></div>
+        <div class="invoice-actions">
+          <button class="btn-print" onclick="printInvoice()">🖨️ طباعة الفاتورة</button>
+          <button class="btn-copy" onclick="copyInvoice()">📋 نسخ الفاتورة</button>
+        </div>
+        <button class="btn-next" style="width:100%;margin-top:1rem" onclick="closeCheckout();showPage('home')">العودة للمتجر</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN PAGES ========== -->
+<div id="main-content">
+
+<!-- HOME PAGE -->
+<div id="page-home">
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-lines">
+      <div class="h-line"></div>
+      <div class="h-line"></div>
+      <div class="h-line"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge"><span></span>NEW ARRIVALS 2025</div>
+        <h1 class="hero-title">
+          <span class="line1">POWER.</span>
+          <span class="line2">SPEED.</span>
+          <span class="line3">DELIVERY.</span>
+        </h1>
+        <p class="hero-subtitle">أفضل معدات الألعاب والحواسيب الشخصية بأعلى مستويات الأداء وأسرع توصيل في عُمان</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('shop')">تسوق الآن ←</button>
+          <button class="btn-outline" onclick="showPage('about')">اعرف أكثر</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">500+</div><div class="stat-label">منتج</div></div>
+          <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">عميل</div></div>
+          <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">دعم</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="pc-mockup">
+          <div class="pc-glow"></div>
+          <div class="pc-box">
+            <div class="pc-scan"></div>
+            <span class="en" style="font-size:32px;color:rgba(0,168,255,0.6)">⬡</span>
+            <span style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:3px;color:var(--axon-blue)">GAMING PC</span>
+          </div>
+          <div class="float-tag">RTX 4090</div>
+          <div class="float-tag">i9-14900K</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL<div class="scroll-arrow"></div></div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">تصفح الأقسام</h2>
+        <a class="section-link" onclick="showPage('shop')">عرض الكل ←</a>
+      </div>
+      <div class="cats-grid">
+        <div class="cat-card" onclick="filterShop('keyboards')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div>
+          <div class="cat-name">KEYBOARDS</div>
+          <div class="cat-count">24 منتج</div>
+        </div>
+        <div class="cat-card" onclick="filterShop('mice')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="18" rx="5"/><path d="M12 6v6M7 12h10"/></svg></div>
+          <div class="cat-name">MICE</div>
+          <div class="cat-count">18 منتج</div>
+        </div>
+        <div class="cat-card" onclick="filterShop('chairs')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M6 19V9m12 10V9M3 9h18M7 3h10a1 1 0 011 1v5H6V4a1 1 0 011-1zM6 19h12"/></svg></div>
+          <div class="cat-name">GAMING CHAIRS</div>
+          <div class="cat-count">12 منتج</div>
+        </div>
+        <div class="cat-card" onclick="filterShop('pcs')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="cat-name">GAMING PCS</div>
+          <div class="cat-count">15 منتج</div>
+        </div>
+        <div class="cat-card" onclick="filterShop('headsets')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg></div>
+          <div class="cat-name">HEADSETS</div>
+          <div class="cat-count">20 منتج</div>
+        </div>
+        <div class="cat-card" onclick="filterShop('monitors')">
+          <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="cat-name">MONITORS</div>
+          <div class="cat-count">10 منتج</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- New Arrivals -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">وصل حديثاً</h2>
+        <a class="section-link" onclick="showPage('shop')">عرض الكل ←</a>
+      </div>
+      <div class="products-grid" id="new-arrivals-grid"></div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="container">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h2>عرض محدود! <span>خصم 30%</span> على الكيبورد</h2>
+        <p>احصل على أفضل كيبوردات الألعاب بسعر لا يُصدق - العرض ينتهي قريباً!</p>
+        <button class="btn-primary" style="margin-top:1rem" onclick="filterShop('keyboards');showPage('shop')">تسوق الآن</button>
+      </div>
+      <div class="promo-timer">
+        <div class="timer-unit"><span class="timer-num en" id="t-h">05</span><span class="timer-label">ساعة</span></div>
+        <div class="timer-unit"><span class="timer-num en" id="t-m">42</span><span class="timer-label">دقيقة</span></div>
+        <div class="timer-unit"><span class="timer-num en" id="t-s">18</span><span class="timer-label">ثانية</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">المنتجات المميزة</h2>
+        <a class="section-link" onclick="showPage('shop')">عرض الكل ←</a>
+      </div>
+      <div class="products-grid" id="featured-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="page-shop" style="display:none;padding-top:80px;min-height:100vh">
+  <div class="container">
+    <div style="display:flex;gap:1rem;align-items:center;margin-bottom:2rem;flex-wrap:wrap">
+      <h2 style="font-size:1.4rem;font-weight:700;flex:1">المتجر</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="filter-buttons">
+        <button class="action-btn active" style="border-color:var(--axon-blue);color:var(--axon-blue)" onclick="filterShop('all',this)">الكل</button>
+        <button class="action-btn" onclick="filterShop('keyboards',this)">كيبورد</button>
+        <button class="action-btn" onclick="filterShop('mice',this)">ماوس</button>
+        <button class="action-btn" onclick="filterShop('chairs',this)">كرسي</button>
+        <button class="action-btn" onclick="filterShop('pcs',this)">كمبيوتر</button>
+        <button class="action-btn" onclick="filterShop('headsets',this)">سماعات</button>
+        <button class="action-btn" onclick="filterShop('monitors',this)">شاشات</button>
+      </div>
+      <select style="background:var(--axon-card);border:1px solid var(--axon-border);color:var(--axon-text);padding:8px 12px;border-radius:6px;font-family:var(--font-ar);outline:none" onchange="sortProducts(this.value)">
+        <option value="default">ترتيب افتراضي</option>
+        <option value="price-asc">السعر: من الأرخص</option>
+        <option value="price-desc">السعر: من الأعلى</option>
+        <option value="newest">الأحدث</option>
+      </select>
+    </div>
+    <div class="products-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" style="display:none;padding-top:80px;min-height:100vh">
+  <div class="container" style="padding-top:3rem">
+    <div style="max-width:800px;margin:0 auto;text-align:center">
+      <h1 style="font-family:var(--font-en);font-size:3rem;font-weight:900;color:var(--axon-blue);margin-bottom:1rem">AXON</h1>
+      <p style="font-size:18px;color:var(--axon-muted);line-height:2;margin-bottom:3rem">متجر AXON هو الوجهة الأولى لعشاق الألعاب في عُمان. نوفر أحدث المعدات والأجهزة بأعلى جودة وأنسب الأسعار مع خدمة توصيل سريعة.</p>
+      <div class="stats-grid" style="text-align:center">
+        <div class="stat-card blue"><div class="stat-card-label">العملاء</div><div class="stat-card-value">10K+</div></div>
+        <div class="stat-card green"><div class="stat-card-label">المنتجات</div><div class="stat-card-value">500+</div></div>
+        <div class="stat-card amber"><div class="stat-card-label">سنوات الخبرة</div><div class="stat-card-value">5+</div></div>
+        <div class="stat-card red"><div class="stat-card-label">الطلبات المنجزة</div><div class="stat-card-value">25K+</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" style="display:none;padding-top:80px;min-height:100vh">
+  <div class="container" style="padding-top:3rem;max-width:600px;margin:0 auto">
+    <h2 style="font-size:1.6rem;font-weight:700;margin-bottom:2rem;text-align:center">تواصل معنا</h2>
+    <div class="admin-table-card" style="padding:2rem">
+      <div class="form-grid">
+        <div class="form-group"><label>الاسم</label><input placeholder="اسمك"></div>
+        <div class="form-group"><label>الهاتف</label><input placeholder="05xxxxxxxx"></div>
+        <div class="form-group full"><label>البريد الإلكتروني</label><input placeholder="email@example.com"></div>
+        <div class="form-group full"><label>الرسالة</label><textarea placeholder="اكتب رسالتك هنا..."></textarea></div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:1rem;justify-content:center" onclick="showToast('تم إرسال رسالتك بنجاح!','success')">إرسال الرسالة</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+
+<!-- ========== FOOTER ========== -->
+<footer id="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="en" style="font-family:var(--font-en);font-size:20px;color:var(--axon-blue);letter-spacing:3px">AXON</h4>
+        <p style="margin-top:8px">الوجهة الأولى لعشاق الألعاب في عُمان</p>
+        <p>Power. Speed. Delivery.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <a onclick="showPage('home')">الرئيسية</a>
+        <a onclick="showPage('shop')">المتجر</a>
+        <a onclick="showPage('about')">من نحن</a>
+        <a onclick="showPage('contact')">تواصل معنا</a>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <a onclick="filterShop('keyboards');showPage('shop')">كيبورد</a>
+        <a onclick="filterShop('mice');showPage('shop')">ماوس</a>
+        <a onclick="filterShop('chairs');showPage('shop')">كراسي الألعاب</a>
+        <a onclick="filterShop('pcs');showPage('shop')">الكمبيوترات</a>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <p>📞 +968 9XXX XXXX</p>
+        <p>📧 support@axon.om</p>
+        <p>📍 مسقط، عُمان</p>
+        <p>⏰ 24/7 دعم فني</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AXON Gaming Store. جميع الحقوق محفوظة.</p>
+      <p style="font-family:var(--font-en);color:var(--axon-blue)">POWER. SPEED. DELIVERY.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div id="admin-panel">
+  <div class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo-icon" style="width:30px;height:30px">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </div>
+      <div>
+        <div class="admin-logo-text">AX<span>O</span>N</div>
+        <span class="admin-logo-sub">Admin Panel</span>
+      </div>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-group">MAIN</div>
+      <div class="admin-nav-item active" onclick="adminPage('dashboard',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        لوحة التحكم
+      </div>
+      <div class="admin-nav-group">MANAGEMENT</div>
+      <div class="admin-nav-item" onclick="adminPage('orders',this)">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        الطلبات
+        <span style="margin-right:auto;background:var(--axon-blue);color:white;font-size:10px;padding:2px 8px;border-radius:10px;font-family:var(--font-en)" id="orders-badge">3</span>
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('products',this)">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        المنتجات
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('customers',this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        العملاء
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('invoices',this)">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        الفواتير
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('payments',this)">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        المدفوعات
+      </div>
+      <div class="admin-nav-group">SYSTEM</div>
+      <div class="admin-nav-item" onclick="adminPage('team',this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        الفريق والصلاحيات
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('reports',this)">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        التقارير
+      </div>
+      <div class="admin-nav-item" onclick="adminPage('settings',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        الإعدادات
+      </div>
+    </nav>
+  </div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h2 id="admin-page-title">لوحة التحكم</h2>
+      <div class="admin-topbar-actions">
+        <button class="notif-btn" onclick="adminPage('orders',null)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="notif-dot"></div></button>
+        <div class="admin-user">
+          <div class="admin-avatar">AD</div>
+          <span style="font-size:13px;font-weight:600">المدير</span>
+        </div>
+        <button class="admin-exit-btn" onclick="closeAdmin()">✕ خروج</button>
+      </div>
+    </div>
+    <div class="admin-content" id="admin-content">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ====================== DATA ======================
+const PRODUCTS = [
+  {id:1,name:'HyperX Alloy Origins',desc:'كيبورد ميكانيكي مضيء RGB عالي الأداء',price:89,oldPrice:129,cat:'keyboards',badge:'خصم',isNew:true,rating:4.8,reviews:124},
+  {id:2,name:'Razer DeathAdder V3',desc:'ماوس احترافي خفيف 90g بتقنية HyperSpeed',price:75,oldPrice:null,cat:'mice',badge:'جديد',isNew:true,rating:4.9,reviews:89},
+  {id:3,name:'Secretlab Titan Evo',desc:'كرسي ألعاب احترافي دعم قطني متعدد',price:450,oldPrice:520,cat:'chairs',badge:null,isNew:false,rating:4.7,reviews:56},
+  {id:4,name:'AXON Pro Gaming PC',desc:'حاسوب ألعاب RTX 4080 i9 32GB RAM',price:1200,oldPrice:null,cat:'pcs',badge:'مميز',isNew:true,rating:5.0,reviews:32},
+  {id:5,name:'SteelSeries Arctis 7P',desc:'سماعات لاسلكية بطارية 24 ساعة بصوت نقي',price:135,oldPrice:160,cat:'headsets',badge:'خصم',isNew:false,rating:4.6,reviews:98},
+  {id:6,name:'LG UltraGear 27"',desc:'شاشة 165Hz QHD IPS للألعاب الاحترافية',price:280,oldPrice:320,cat:'monitors',badge:'خصم',isNew:false,rating:4.8,reviews:76},
+  {id:7,name:'Logitech G Pro X',desc:'كيبورد تنافسي مع مفاتيح قابلة للاستبدال',price:65,oldPrice:null,cat:'keyboards',badge:'جديد',isNew:true,rating:4.7,reviews:145},
+  {id:8,name:'Zowie EC2-C',desc:'ماوس ألعاب تنافسي بتصميم ارغونومي مثالي',price:55,oldPrice:null,cat:'mice',badge:null,isNew:false,rating:4.9,reviews:201},
+  {id:9,name:'DXRacer Formula Series',desc:'كرسي ألعاب مريح مع دعم ظهر ورقبة',price:280,oldPrice:350,cat:'chairs',badge:'خصم',isNew:false,rating:4.5,reviews:67},
+  {id:10,name:'AXON Ultra Gaming PC',desc:'RTX 4090 i9-14900K 64GB DDR5 الأقوى',price:2200,oldPrice:null,cat:'pcs',badge:'مميز',isNew:true,rating:5.0,reviews:18},
+  {id:11,name:'Sony WH-1000XM5',desc:'سماعات إلغاء الضوضاء الأفضل في الفئة',price:180,oldPrice:220,cat:'headsets',badge:'خصم',isNew:false,rating:4.8,reviews:312},
+  {id:12,name:'Samsung Odyssey G7',desc:'شاشة منحنية 240Hz 1000R للتجربة المثلى',price:480,oldPrice:550,cat:'monitors',badge:null,isNew:false,rating:4.7,reviews:89},
+];
+
+let cart = [];
+let currentPaymentMethod = 'card';
+let currentAdminPage = 'dashboard';
+let activeFilter = 'all';
+let currentOrderId = null;
+
+const ORDERS = [
+  {id:'#ORD-001',customer:'محمد أحمد',product:'AXON Pro Gaming PC',amount:1200,status:'completed',date:'2025-01-15',phone:'0512345678',email:'m@example.com'},
+  {id:'#ORD-002',customer:'فيصل الحارثي',product:'Razer DeathAdder V3',amount:75,status:'processing',date:'2025-01-16',phone:'0556789012',email:'f@example.com'},
+  {id:'#ORD-003',customer:'علي المعمري',product:'HyperX Alloy Origins',amount:89,status:'pending',date:'2025-01-17',phone:'0598765432',email:'a@example.com'},
+  {id:'#ORD-004',customer:'سالم البلوشي',product:'LG UltraGear 27"',amount:280,status:'completed',date:'2025-01-14',phone:'0511234567',email:'s@example.com'},
+  {id:'#ORD-005',customer:'خالد الزدجالي',product:'SteelSeries Arctis 7P',amount:135,status:'cancelled',date:'2025-01-13',phone:'0544321987',email:'k@example.com'},
+];
+
+const CUSTOMERS = [
+  {id:'#C-001',name:'محمد أحمد',email:'m@example.com',phone:'0512345678',orders:3,total:1564,joined:'2024-06-12'},
+  {id:'#C-002',name:'فيصل الحارثي',email:'f@example.com',phone:'0556789012',orders:1,total:75,joined:'2025-01-16'},
+  {id:'#C-003',name:'علي المعمري',email:'a@example.com',phone:'0598765432',orders:2,total:224,joined:'2024-11-05'},
+  {id:'#C-004',name:'سالم البلوشي',email:'s@example.com',phone:'0511234567',orders:5,total:980,joined:'2024-03-22'},
+];
+
+const TEAM = [
+  {id:1,name:'أحمد محمد',role:'مدير كامل',email:'admin@axon.om',status:'active',lastLogin:'منذ ساعة'},
+  {id:2,name:'سارة الوهيبي',role:'إدارة الطلبات',email:'orders@axon.om',status:'active',lastLogin:'منذ 3 ساعات'},
+  {id:3,name:'خالد البوسعيدي',role:'إدارة المنتجات',email:'products@axon.om',status:'active',lastLogin:'أمس'},
+  {id:4,name:'نور الهاشمي',role:'خدمة العملاء',email:'support@axon.om',status:'inactive',lastLogin:'منذ يومين'},
+];
+
+const ACTIVITY_LOG = [
+  {type:'blue',text:'طلب جديد #ORD-005 من خالد الزدجالي',time:'منذ 5 دقائق'},
+  {type:'green',text:'تم الدفع بنجاح للطلب #ORD-004 بمبلغ 280 ر.س',time:'منذ 20 دقيقة'},
+  {type:'amber',text:'منتج "Logitech G Pro X" انخفض مخزونه إلى 2 قطعة',time:'منذ ساعة'},
+  {type:'blue',text:'عميل جديد: فيصل الحارثي سجّل في الموقع',time:'منذ 2 ساعة'},
+  {type:'green',text:'تم تحديث سعر "SteelSeries Arctis 7P" إلى 135 ر.س',time:'منذ 3 ساعات'},
+  {type:'red',text:'تم إلغاء الطلب #ORD-005',time:'منذ 4 ساعات'},
+];
+
+// ====================== PRODUCT ICONS ======================
+function getProductSVG(cat){
+  const icons = {
+    keyboards:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" stroke-width="2"/></svg>`,
+    mice:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><rect x="7" y="2" width="10" height="18" rx="5"/><path d="M12 6v6M7 12h10"/></svg>`,
+    chairs:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><path d="M6 19V9m12 10V9M3 9h18M7 3h10a1 1 0 011 1v5H6V4a1 1 0 011-1zM6 19h12"/></svg>`,
+    pcs:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>`,
+    headsets:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>`,
+    monitors:`<svg viewBox="0 0 24 24" width="70" height="70" fill="none" stroke="#00a8ff" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+  };
+  return icons[cat]||icons.pcs;
+}
+
+// ====================== RENDER PRODUCTS ======================
+function renderProducts(containerId, items){
+  const el = document.getElementById(containerId);
+  if(!el)return;
+  if(!items.length){el.innerHTML='<div class="empty-state"><p>لا توجد منتجات</p></div>';return;}
+  el.innerHTML = items.map(p=>`
+    <div class="product-card" onclick="viewProduct(${p.id})">
+      <div class="product-img">
+        ${getProductSVG(p.cat)}
+        ${p.badge?`<span class="product-badge ${p.badge==='خصم'?'sale':p.badge==='جديد'?'new':''}">${p.badge}</span>`:''}
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWish(this)">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="rating"><span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span><span class="rating-count">(${p.reviews})</span></div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.oldPrice?`<span class="old">${p.oldPrice.toFixed(2)} ر.س</span>`:''}
+            ${p.price.toFixed(2)} ر.س
+          </div>
+          <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id})">+ أضف</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ====================== PAGES ======================
+function showPage(name){
+  document.querySelectorAll('#main-content > div[id^="page-"]').forEach(d=>d.style.display='none');
+  document.getElementById('page-'+name).style.display='block';
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const nav=document.getElementById('nav-'+name);
+  if(nav)nav.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('site-footer').style.display = (name==='home') ? 'block':'block';
+  if(name==='shop') renderProducts('shop-grid', filterProducts(activeFilter));
+}
+
+function filterShop(cat, btn){
+  activeFilter=cat;
+  if(btn){document.querySelectorAll('#filter-buttons button').forEach(b=>{b.style.borderColor='';b.style.color='';b.classList.remove('active')});btn.style.borderColor='var(--axon-blue)';btn.style.color='var(--axon-blue)';}
+  if(document.getElementById('page-shop').style.display==='block') renderProducts('shop-grid',filterProducts(cat));
+}
+
+function filterProducts(cat){
+  if(cat==='all')return PRODUCTS;
+  return PRODUCTS.filter(p=>p.cat===cat);
+}
+
+function sortProducts(val){
+  let arr=[...filterProducts(activeFilter)];
+  if(val==='price-asc')arr.sort((a,b)=>a.price-b.price);
+  else if(val==='price-desc')arr.sort((a,b)=>b.price-a.price);
+  else if(val==='newest')arr.sort((a,b)=>b.isNew-a.isNew);
+  renderProducts('shop-grid',arr);
+}
+
+function handleSearch(val){
+  const q=val.toLowerCase();
+  if(!q){renderProducts('shop-grid',filterProducts(activeFilter));return;}
+  const res=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.desc.includes(q));
+  renderProducts('shop-grid',res);
+  if(document.getElementById('page-shop').style.display!=='block')showPage('shop');
+}
+
+// ====================== CART ======================
+function toggleCart(){
+  const s=document.getElementById('cart-sidebar');
+  const o=document.getElementById('overlay');
+  const open=s.classList.toggle('open');
+  if(open){o.classList.add('show');}else{o.classList.remove('show');}
+  renderCart();
+}
+
+function closeOverlays(){
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex){ex.qty++;}else{cart.push({...p,qty:1});}
+  updateCartBadge();
+  showToast(`تم إضافة "${p.name}" للسلة 🎮`,'info');
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  renderCart();updateCartBadge();
+}
+
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)removeFromCart(id);
+  else{renderCart();updateCartBadge();}
+}
+
+function updateCartBadge(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=total;
+}
+
+function renderCart(){
+  const list=document.getElementById('cart-items-list');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-total-price').textContent=total.toFixed(2)+' ر.س';
+  if(!cart.length){list.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>السلة فارغة</p></div>';return;}
+  list.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${getProductSVG(i.cat)}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${(i.price*i.qty).toFixed(2)} ر.س</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="remove-item" onclick="removeFromCart(${i.id})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleWish(btn){btn.classList.toggle('active');}
+function viewProduct(id){const p=PRODUCTS.find(x=>x.id===id);if(p)addToCart(id);}
+
+// ====================== CHECKOUT ======================
+function openCheckout(){
+  if(!cart.length){showToast('السلة فارغة!','warning');return;}
+  closeOverlays();
+  document.getElementById('cart-sidebar').classList.remove('open');
+  goStep(1);
+  document.getElementById('checkout-modal').classList.add('show');
+}
+
+function closeCheckout(){
+  document.getElementById('checkout-modal').classList.remove('show');
+}
+
+function goStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('checkout-step-'+i).style.display='none';
+    const s=document.getElementById('step-'+i);
+    s.classList.remove('active','done');
+    if(i<n)s.classList.add('done');
+  });
+  document.getElementById('checkout-step-'+n).style.display='block';
+  document.getElementById('step-'+n).classList.add('active');
+}
+
+function selectPayment(el,method){
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  currentPaymentMethod=method;
+  document.getElementById('card-fields').style.display=(method==='card')?'block':'none';
+}
+
+function processPayment(){
+  const name=document.getElementById('c-name').value.trim();
+  const phone=document.getElementById('c-phone').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const address=document.getElementById('c-address').value.trim();
+  if(!name||!phone||!email||!address){showToast('يرجى ملء جميع الحقول المطلوبة','warning');goStep(1);return;}
+  
+  currentOrderId='#ORD-'+(Math.floor(Math.random()*9000)+1000);
+  const invId='#INV-'+(Math.floor(Math.random()*9000)+1000);
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const items=cart.map(i=>`${i.name} x${i.qty}`).join('، ');
+  const date=new Date().toLocaleDateString('ar-OM');
+  
+  ORDERS.unshift({id:currentOrderId,customer:name,product:items.split('،')[0],amount:total,status:'processing',date:new Date().toISOString().split('T')[0],phone,email});
+  
+  document.getElementById('order-details-content').innerHTML=`
+    <div class="order-row"><span>رقم الطلب</span><span class="en" style="color:var(--axon-blue)">${currentOrderId}</span></div>
+    <div class="order-row"><span>رقم الفاتورة</span><span class="en" style="color:var(--axon-blue)">${invId}</span></div>
+    <div class="order-row"><span>التاريخ</span><span>${date}</span></div>
+    <div class="order-row"><span>العميل</span><span>${name}</span></div>
+    <div class="order-row"><span>الهاتف</span><span class="en">${phone}</span></div>
+    <div class="order-row"><span>طريقة الدفع</span><span>${{card:'بطاقة بنكية',cash:'دفع عند الاستلام',transfer:'تحويل بنكي',wallet:'محفظة إلكترونية'}[currentPaymentMethod]}</span></div>
+    <div class="order-row"><span>المنتجات</span><span style="text-align:left;max-width:200px">${items}</span></div>
+    <div class="order-row"><span>الإجمالي</span><span>${total.toFixed(2)} ر.س</span></div>
+  `;
+  
+  goStep(3);
+  showToast('تم تأكيد الطلب! ✅','success');
+  showToast('تم إرسال الفاتورة لبريدك الإلكتروني 📧','info');
+  addActivity('green',`طلب جديد ${currentOrderId} من ${name} - ${total.toFixed(2)} ر.س`);
+  cart=[];updateCartBadge();renderCart();
+  if(document.getElementById('admin-panel').classList.contains('show')){
+    document.getElementById('orders-badge').textContent=ORDERS.filter(o=>o.status==='pending'||o.status==='processing').length;
+  }
+}
+
+function formatCard(el){
+  let v=el.value.replace(/\D/g,'').substring(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function printInvoice(){window.print();}
+function copyInvoice(){
+  const content=document.getElementById('order-details-content').innerText;
+  navigator.clipboard.writeText(content).then(()=>showToast('تم نسخ الفاتورة 📋','success'));
+}
+
+// ====================== ADMIN ======================
+function openAdmin(){
+  document.getElementById('admin-panel').classList.add('show');
+  adminPage('dashboard',null);
+}
+
+function closeAdmin(){
+  document.getElementById('admin-panel').classList.remove('show');
+}
+
+function adminPage(page,navEl){
+  currentAdminPage=page;
+  if(navEl){
+    document.querySelectorAll('.admin-nav-item').forEach(i=>i.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+  const titles={dashboard:'لوحة التحكم',orders:'الطلبات',products:'المنتجات',customers:'العملاء',invoices:'الفواتير',payments:'المدفوعات',team:'الفريق والصلاحيات',reports:'التقارير',settings:'الإعدادات'};
+  document.getElementById('admin-page-title').textContent=titles[page]||page;
+  const content=document.getElementById('admin-content');
+  const renders={dashboard:renderDashboard,orders:renderOrders,products:renderAdminProducts,customers:renderCustomers,invoices:renderInvoices,payments:renderPayments,team:renderTeam,reports:renderReports,settings:renderSettings};
+  if(renders[page])content.innerHTML=renders[page]();
+}
+
+function renderDashboard(){
+  const totalRev=ORDERS.filter(o=>o.status==='completed').reduce((s,o)=>s+o.amount,0);
+  const pending=ORDERS.filter(o=>o.status==='pending'||o.status==='processing').length;
+  return `
+    <div class="stats-grid">
+      <div class="stat-card blue"><div class="stat-card-label">إجمالي الإيرادات</div><div class="stat-card-value">${totalRev.toLocaleString()}</div><div class="stat-card-change up">↑ 12% هذا الشهر</div></div>
+      <div class="stat-card green"><div class="stat-card-label">الطلبات الكلية</div><div class="stat-card-value">${ORDERS.length}</div><div class="stat-card-change up">↑ 3 طلبات جديدة</div></div>
+      <div class="stat-card amber"><div class="stat-card-label">طلبات معلقة</div><div class="stat-card-value">${pending}</div><div class="stat-card-change">بانتظار المعالجة</div></div>
+      <div class="stat-card red"><div class="stat-card-label">العملاء</div><div class="stat-card-value">${CUSTOMERS.length}</div><div class="stat-card-change up">↑ 2 عملاء جدد</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div class="chart-bar-wrap">
+        <h3>المبيعات - آخر 7 أيام</h3>
+        <div class="bar-chart">
+          ${[280,450,320,680,420,890,560].map((v,i)=>{
+            const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+            return `<div class="bar" style="height:${Math.round(v/890*100)}%"><span class="bar-value">${v}</span><span class="bar-label">${days[i]}</span></div>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:28px"></div>
+      </div>
+      <div class="admin-table-card">
+        <div class="admin-table-header"><h3>سجل النشاط</h3></div>
+        <div style="padding:1rem">
+          ${ACTIVITY_LOG.map(a=>`<div class="activity-item"><div class="activity-dot ${a.type}"></div><div class="activity-info"><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="admin-table-card">
+      <div class="admin-table-header"><h3>آخر الطلبات</h3><button class="action-btn" onclick="adminPage('orders',null)">عرض الكل</button></div>
+      <table class="admin-table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتج</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+      <tbody>${ORDERS.slice(0,5).map(o=>`<tr><td><span class="en" style="color:var(--axon-blue)">${o.id}</span></td><td>${o.customer}</td><td>${o.product}</td><td><span class="en">${o.amount.toFixed(2)}</span> ر.س</td><td><span class="status-badge ${o.status}">${{pending:'معلق',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي'}[o.status]}</span></td><td class="en">${o.date}</td></tr>`).join('')}</tbody></table>
+    </div>
+  `;
+}
+
+function renderOrders(){
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="action-btn" onclick="filterAdminOrders('all',this)" style="border-color:var(--axon-blue);color:var(--axon-blue)">الكل (${ORDERS.length})</button>
+        <button class="action-btn" onclick="filterAdminOrders('pending',this)">معلق</button>
+        <button class="action-btn" onclick="filterAdminOrders('processing',this)">قيد المعالجة</button>
+        <button class="action-btn" onclick="filterAdminOrders('completed',this)">مكتمل</button>
+        <button class="action-btn" onclick="filterAdminOrders('cancelled',this)">ملغي</button>
+      </div>
+    </div>
+    <div class="admin-table-card" id="orders-table-wrap">
+      ${renderOrdersTable(ORDERS)}
+    </div>
+  `;
+}
+
+function renderOrdersTable(orders){
+  return `<table class="admin-table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف</th><th>المنتج</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+  <tbody>${orders.map(o=>`<tr>
+    <td><span class="en" style="color:var(--axon-blue)">${o.id}</span></td>
+    <td>${o.customer}</td>
+    <td class="en">${o.phone||'-'}</td>
+    <td>${o.product}</td>
+    <td><span class="en">${o.amount.toFixed(2)}</span> ر.س</td>
+    <td><span class="status-badge ${o.status}">${{pending:'معلق',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي'}[o.status]}</span></td>
+    <td class="en">${o.date}</td>
+    <td style="display:flex;gap:6px">
+      <button class="action-btn" onclick="updateOrderStatus('${o.id}','completed')">✓ إتمام</button>
+      <button class="action-btn danger" onclick="updateOrderStatus('${o.id}','cancelled')">✕ إلغاء</button>
+    </td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function filterAdminOrders(status,btn){
+  document.querySelectorAll('#admin-content .action-btn').forEach(b=>{b.style.borderColor='';b.style.color='';});
+  if(btn){btn.style.borderColor='var(--axon-blue)';btn.style.color='var(--axon-blue)';}
+  const filtered=status==='all'?ORDERS:ORDERS.filter(o=>o.status===status);
+  document.getElementById('orders-table-wrap').innerHTML=renderOrdersTable(filtered);
+}
+
+function updateOrderStatus(id,status){
+  const o=ORDERS.find(x=>x.id===id);
+  if(o){o.status=status;showToast(`تم تحديث حالة الطلب ${id}`,'success');adminPage('orders',null);}
+}
+
+function renderAdminProducts(){
+  return `
+    <button class="btn-primary" style="margin-bottom:1.5rem" onclick="toggleProductForm()">+ إضافة منتج جديد</button>
+    <div id="product-form-area">
+      <h3 style="margin-bottom:1rem;font-weight:700">إضافة منتج جديد</h3>
+      <div class="form-grid">
+        <div class="form-group"><label>اسم المنتج *</label><input id="pf-name" placeholder="اسم المنتج"></div>
+        <div class="form-group"><label>السعر (ر.س) *</label><input id="pf-price" type="number" placeholder="0.00"></div>
+        <div class="form-group"><label>السعر القديم</label><input id="pf-old-price" type="number" placeholder="0.00"></div>
+        <div class="form-group"><label>الفئة</label><select id="pf-cat"><option value="keyboards">كيبورد</option><option value="mice">ماوس</option><option value="chairs">كرسي</option><option value="pcs">كمبيوتر</option><option value="headsets">سماعات</option><option value="monitors">شاشات</option></select></div>
+        <div class="form-group full"><label>الوصف</label><input id="pf-desc" placeholder="وصف المنتج"></div>
+        <div class="form-group"><label>الشارة</label><input id="pf-badge" placeholder="جديد / خصم / مميز"></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1rem">
+        <button class="btn-next" onclick="saveProduct()">حفظ المنتج</button>
+        <button class="btn-cancel" onclick="toggleProductForm()">إلغاء</button>
+      </div>
+    </div>
+    <div class="products-admin-grid">
+      ${PRODUCTS.map(p=>`
+        <div class="admin-product-card">
+          <div class="admin-product-img">${getProductSVG(p.cat)}</div>
+          <div class="admin-product-info">
+            <div class="admin-product-name">${p.name}</div>
+            <div class="admin-product-price">${p.price.toFixed(2)} ر.س</div>
+            <div class="admin-product-actions">
+              <button class="action-btn" onclick="editProduct(${p.id})">✏️ تعديل</button>
+              <button class="action-btn danger" onclick="deleteProduct(${p.id})">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleProductForm(){
+  const f=document.getElementById('product-form-area');
+  f.classList.toggle('show');
+}
+
+function saveProduct(){
+  const name=document.getElementById('pf-name').value.trim();
+  const price=parseFloat(document.getElementById('pf-price').value);
+  const desc=document.getElementById('pf-desc').value.trim();
+  const cat=document.getElementById('pf-cat').value;
+  const badge=document.getElementById('pf-badge').value.trim();
+  const oldPrice=parseFloat(document.getElementById('pf-old-price').value)||null;
+  if(!name||!price){showToast('يرجى ملء الاسم والسعر','warning');return;}
+  PRODUCTS.push({id:PRODUCTS.length+1,name,desc:desc||'منتج رائع',price,oldPrice,cat,badge:badge||null,isNew:true,rating:5.0,reviews:0});
+  showToast(`تم إضافة "${name}" بنجاح ✓`,'success');
+  addActivity('green',`تم إضافة منتج جديد: ${name}`);
+  adminPage('products',null);
+}
+
+function editProduct(id){showToast('يمكنك تعديل هذا المنتج من نموذج التعديل','info');}
+function deleteProduct(id){
+  const idx=PRODUCTS.findIndex(p=>p.id===id);
+  if(idx>-1){const name=PRODUCTS[idx].name;PRODUCTS.splice(idx,1);showToast(`تم حذف "${name}"`,'success');addActivity('red',`تم حذف المنتج: ${name}`);adminPage('products',null);}
+}
+
+function renderCustomers(){
+  return `<div class="admin-table-card">
+    <div class="admin-table-header"><h3>العملاء (${CUSTOMERS.length})</h3></div>
+    <table class="admin-table"><thead><tr><th>رقم العميل</th><th>الاسم</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>الطلبات</th><th>الإجمالي</th><th>تاريخ الانضمام</th></tr></thead>
+    <tbody>${CUSTOMERS.map(c=>`<tr><td><span class="en" style="color:var(--axon-blue)">${c.id}</span></td><td>${c.name}</td><td class="en" style="font-size:12px">${c.email}</td><td class="en">${c.phone}</td><td>${c.orders}</td><td><span class="en">${c.total}</span> ر.س</td><td class="en">${c.joined}</td></tr>`).join('')}</tbody></table>
+  </div>`;
+}
+
+function renderInvoices(){
+  return `<div class="admin-table-card">
+    <div class="admin-table-header"><h3>الفواتير</h3><button class="action-btn">تصدير Excel</button></div>
+    <table class="admin-table"><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+    <tbody>${ORDERS.map((o,i)=>`<tr>
+      <td><span class="en" style="color:var(--axon-blue)">#INV-${1000+i}</span></td>
+      <td>${o.customer}</td>
+      <td><span class="en">${o.amount.toFixed(2)}</span> ر.س</td>
+      <td><span class="status-badge ${o.status}">${{pending:'معلق',processing:'قيد المعالجة',completed:'مدفوع',cancelled:'ملغي'}[o.status]}</span></td>
+      <td class="en">${o.date}</td>
+      <td><button class="action-btn" onclick="showToast('جارٍ تحضير الفاتورة للطباعة 🖨️','info')">🖨️ طباعة</button></td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+
+function renderPayments(){
+  const paid=ORDERS.filter(o=>o.status==='completed');
+  const totalPaid=paid.reduce((s,o)=>s+o.amount,0);
+  return `
+    <div class="stats-grid" style="margin-bottom:1.5rem">
+      <div class="stat-card green"><div class="stat-card-label">إجمالي المحصل</div><div class="stat-card-value">${totalPaid.toLocaleString()}</div></div>
+      <div class="stat-card amber"><div class="stat-card-label">قيد الانتظار</div><div class="stat-card-value">${ORDERS.filter(o=>o.status==='processing').reduce((s,o)=>s+o.amount,0).toLocaleString()}</div></div>
+      <div class="stat-card red"><div class="stat-card-label">الملغية</div><div class="stat-card-value">${ORDERS.filter(o=>o.status==='cancelled').reduce((s,o)=>s+o.amount,0).toLocaleString()}</div></div>
+      <div class="stat-card blue"><div class="stat-card-label">معدل النجاح</div><div class="stat-card-value">${Math.round(paid.length/ORDERS.length*100)}%</div></div>
+    </div>
+    <div class="admin-table-card">
+      <div class="admin-table-header"><h3>سجل المدفوعات</h3></div>
+      <table class="admin-table"><thead><tr><th>الطلب</th><th>العميل</th><th>المبلغ</th><th>طريقة الدفع</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+      <tbody>${ORDERS.map(o=>`<tr><td><span class="en" style="color:var(--axon-blue)">${o.id}</span></td><td>${o.customer}</td><td><span class="en">${o.amount.toFixed(2)}</span> ر.س</td><td>بطاقة بنكية</td><td><span class="status-badge ${o.status==='completed'?'completed':o.status==='cancelled'?'cancelled':'processing'}">${o.status==='completed'?'مدفوع':o.status==='cancelled'?'مسترد':'قيد المعالجة'}</span></td><td class="en">${o.date}</td></tr>`).join('')}</tbody></table>
+    </div>
+  `;
+}
+
+function renderTeam(){
+  return `
+    <button class="btn-primary" style="margin-bottom:1.5rem" onclick="showToast('سيتم إضافة عضو فريق جديد','info')">+ إضافة عضو</button>
+    <div class="admin-table-card">
+      <table class="admin-table"><thead><tr><th>الاسم</th><th>الدور</th><th>البريد الإلكتروني</th><th>الحالة</th><th>آخر دخول</th><th>إجراءات</th></tr></thead>
+      <tbody>${TEAM.map(m=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:var(--axon-blue-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--axon-blue)">${m.name.charAt(0)}</div>${m.name}</div></td>
+        <td><span class="status-badge processing">${m.role}</span></td>
+        <td class="en" style="font-size:12px">${m.email}</td>
+        <td><span class="status-badge ${m.status==='active'?'completed':'cancelled'}">${m.status==='active'?'نشط':'غير نشط'}</span></td>
+        <td style="color:var(--axon-muted);font-size:12px">${m.lastLogin}</td>
+        <td><button class="action-btn" onclick="showToast('تعديل صلاحيات ${m.name}','info')">✏️ تعديل</button></td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+    <div class="admin-table-card" style="margin-top:1.5rem">
+      <div class="admin-table-header"><h3>جدول الصلاحيات</h3></div>
+      <table class="admin-table"><thead><tr><th>الصلاحية</th><th>مدير كامل</th><th>إدارة الطلبات</th><th>إدارة المنتجات</th><th>خدمة العملاء</th></tr></thead>
+      <tbody>
+        ${[['إدارة الطلبات','✓','✓','✗','✓'],['إدارة المنتجات','✓','✗','✓','✗'],['إدارة العملاء','✓','✓','✗','✓'],['الفواتير والمدفوعات','✓','✓','✗','✗'],['إعدادات الموقع','✓','✗','✗','✗'],['إدارة الفريق','✓','✗','✗','✗']].map(r=>`<tr>${r.map((c,i)=>`<td style="${i>0?(c==='✓'?'color:#00c853':'color:#e53935'):''}">${c}</td>`).join('')}</tr>`).join('')}
+      </tbody></table>
+    </div>
+  `;
+}
+
+function renderReports(){
+  return `
+    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="showToast('جارٍ تصدير تقرير الطلبات...','info')">📊 تقرير الطلبات</button>
+      <button class="btn-outline" onclick="showToast('جارٍ تصدير تقرير المبيعات...','info')">💰 تقرير المبيعات</button>
+      <button class="btn-outline" onclick="showToast('جارٍ تصدير تقرير العملاء...','info')">👥 تقرير العملاء</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div class="chart-bar-wrap">
+        <h3>المبيعات الشهرية (2025)</h3>
+        <div class="bar-chart">
+          ${[1200,1800,1400,2200,1600,2800,2100].map((v,i)=>{
+            const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو'];
+            return `<div class="bar" style="height:${Math.round(v/2800*100)}%"><span class="bar-value en">${v}</span><span class="bar-label">${months[i]}</span></div>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:28px"></div>
+      </div>
+      <div class="chart-bar-wrap">
+        <h3>المنتجات الأكثر مبيعاً</h3>
+        ${[['AXON Pro Gaming PC',45],['HyperX Alloy Origins',38],['Razer DeathAdder V3',32],['SteelSeries Arctis 7P',28],['LG UltraGear 27"',22]].map(([name,pct])=>`
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${name}</span><span class="en" style="color:var(--axon-blue)">${pct}%</span></div>
+            <div style="height:6px;background:var(--axon-card);border-radius:3px"><div style="height:100%;width:${pct}%;background:var(--axon-blue);border-radius:3px;transition:width 0.5s"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderSettings(){
+  return `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div class="admin-table-card" style="padding:1.5rem">
+        <h3 style="margin-bottom:1.5rem;font-weight:700">إعدادات الموقع</h3>
+        <div class="form-grid">
+          <div class="form-group full"><label>اسم الموقع</label><input value="AXON Gaming Store"></div>
+          <div class="form-group full"><label>البريد الإلكتروني للإدارة</label><input value="admin@axon.om"></div>
+          <div class="form-group full"><label>رقم الهاتف</label><input value="+968 9XXX XXXX"></div>
+          <div class="form-group full"><label>العملة</label><select><option>ريال عُماني (ر.س)</option><option>دولار أمريكي ($)</option></select></div>
+        </div>
+        <button class="btn-next" style="margin-top:1rem" onclick="showToast('تم حفظ الإعدادات ✓','success')">حفظ الإعدادات</button>
+      </div>
+      <div class="admin-table-card" style="padding:1.5rem">
+        <h3 style="margin-bottom:1.5rem;font-weight:700">إعدادات الإشعارات</h3>
+        ${[['إشعار طلب جديد','البريد الإلكتروني',true],['إشعار دفع ناجح','البريد الإلكتروني',true],['إشعار طلب ملغي','البريد الإلكتروني',false],['إشعار مخزون منخفض','SMS',true],['رسالة عميل جديد','البريد الإلكتروني',true]].map(([label,type,active])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--axon-border)">
+            <div><div style="font-size:14px;font-weight:600">${label}</div><div style="font-size:11px;color:var(--axon-muted)">${type}</div></div>
+            <div onclick="this.classList.toggle('on')" style="width:44px;height:24px;border-radius:12px;background:${active?'var(--axon-blue)':'var(--axon-card)'};border:1px solid ${active?'var(--axon-blue)':'var(--axon-border)'};cursor:pointer;position:relative;transition:all 0.3s" class="${active?'on':''}">
+              <div style="position:absolute;top:3px;${active?'right:3px':'left:3px'};width:16px;height:16px;border-radius:50%;background:white;transition:all 0.3s"></div>
+            </div>
+          </div>
+        `).join('')}
+        <button class="btn-next" style="margin-top:1rem;width:100%" onclick="showToast('تم حفظ إعدادات الإشعارات ✓','success')">حفظ</button>
+      </div>
+    </div>
+  `;
+}
+
+// ====================== TOAST ======================
+function showToast(msg,type='info'){
+  const container=document.getElementById('toast-container');
+  const toast=document.createElement('div');
+  toast.className=`toast ${type}`;
+  const icons={success:'✅',info:'ℹ️',warning:'⚠️'};
+  toast.innerHTML=`<span>${icons[type]||'💬'}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(-100%)';toast.style.transition='all 0.3s';setTimeout(()=>toast.remove(),300);},4000);
+}
+
+function addActivity(type,text){
+  ACTIVITY_LOG.unshift({type,text,time:'الآن'});
+  if(ACTIVITY_LOG.length>20)ACTIVITY_LOG.pop();
+}
+
+// ====================== TIMER ======================
+function startTimer(){
+  let h=5,m=42,s=18;
+  setInterval(()=>{
+    s--;
+    if(s<0){s=59;m--;}
+    if(m<0){m=59;h--;}
+    if(h<0){h=5;m=59;s=59;}
+    const th=document.getElementById('t-h');
+    const tm=document.getElementById('t-m');
+    const ts=document.getElementById('t-s');
+    if(th)th.textContent=String(h).padStart(2,'0');
+    if(tm)tm.textContent=String(m).padStart(2,'0');
+    if(ts)ts.textContent=String(s).padStart(2,'0');
+  },1000);
+}
+
+// ====================== INIT ======================
+renderProducts('new-arrivals-grid', PRODUCTS.filter(p=>p.isNew).slice(0,4));
+renderProducts('featured-grid', PRODUCTS.filter(p=>p.badge==='مميز'||p.price>200).slice(0,4));
+renderProducts('shop-grid', PRODUCTS);
+startTimer();
+showToast('مرحباً بك في AXON! 🎮','success');
+</script>
+</body>
+</html>
